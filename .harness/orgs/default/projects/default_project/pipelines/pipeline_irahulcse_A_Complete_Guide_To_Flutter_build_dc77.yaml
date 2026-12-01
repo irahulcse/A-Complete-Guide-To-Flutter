@@ -1,0 +1,30 @@
+pipeline:
+  id: pipeline_irahulcse_A_Complete_Guide_To_Flutter_build_dc77
+  name: pipeline_irahulcse_A_Complete_Guide_To_Flutter_build_dc77
+  stages:
+    - name: Validate
+      id: validate
+      runtime: cloud
+      platform:
+        os: linux
+        arch: amd64
+      clone:
+        enabled: true
+      cache:
+        enabled: true
+      steps:
+        - name: Validate Shell Script
+          id: validate_shell_script
+          run:
+            shell: bash
+            script: |-
+              echo "Validating repository contents..."
+              bash --version
+              echo "Checking shell script syntax..."
+              bash -n git-ci-cd.sh
+              echo "Shell script syntax is valid."
+              echo "Verifying README exists..."
+              test -f README.md && echo "README.md found."
+              echo "Validation complete."
+  tags:
+    onboarding: "true"
